@@ -1,5 +1,5 @@
 // ==============================
-// KACEY & ELLIOTT RSVP FORM
+// ELLIOTT & KACEY RSVP FORM
 // ==============================
 
 const rsvpForm = document.getElementById("rsvp-form");
@@ -23,9 +23,33 @@ const rsvpStatus =
 let attendeeCount = 1;
 
 
-/* ==============================
-   SHOW ATTENDEE NAMES IF YES
-============================== */
+// ==============================
+// PREVENT ENTER / RETURN
+// FROM SUBMITTING THE RSVP FORM
+// ==============================
+
+rsvpForm.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+
+        // Allow Enter inside the Notes box
+        // so guests can create a new line.
+        if (event.target.tagName === "TEXTAREA") {
+            return;
+        }
+
+        // Everywhere else in the RSVP form,
+        // Enter will NOT submit the form.
+        event.preventDefault();
+
+    }
+
+});
+
+
+// ==============================
+// SHOW ATTENDEE NAMES IF YES
+// ==============================
 
 attendanceOptions.forEach(option => {
 
@@ -53,9 +77,9 @@ attendanceOptions.forEach(option => {
 });
 
 
-/* ==============================
-   ADD ATTENDEE
-============================== */
+// ==============================
+// ADD ATTENDEE
+// ==============================
 
 addAttendeeButton.addEventListener("click", function () {
 
@@ -106,9 +130,9 @@ addAttendeeButton.addEventListener("click", function () {
 });
 
 
-/* ==============================
-   SEND RSVP
-============================== */
+// ==============================
+// SEND RSVP
+// ==============================
 
 rsvpForm.addEventListener("submit", async function (event) {
 
